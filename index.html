@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista Zakupów</title>
+    <style>
+     :root {
+            --bg-primary: #EFE7DA;
+            --bg-secondary: #E1DACA;
+            --bg-container: #F6F5EC;
+            --text-primary: #5A4A3A;
+            --text-secondary: #5A4A3A;
+            --text-muted: #A89A8A;
+            --border-color: #D5C9BA;
+            --item-bg: #FFFFFF;
+            --item-hover: #F0EBE0;
+            --accent: #B29079;
+            --success: #8A9A7A;
+            --danger: #C97A6A;
+            --warning: #D4A574;
+            --shadow: rgba(90,74,58,0.15);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #3A3028;
+            --bg-secondary: #4A3A30;
+            --bg-container: #4A4038;
+            --text-primary: #EFE7DA;
+            --text-secondary:#EFE7DA;
+            --text-muted: #9A8A7A;
+            --border-color: #6A5A4A;
+            --item-bg: #5A4A40;
+            --item-hover: #6A5A50;
+            --shadow: rgba(0,0,0,0.5);
+        }
+    
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(ellipse, var(--bg-primary), var(--bg-secondary));
+            min-height: 100vh;
+            padding: 20px;
+            transition: background 0.3s;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--bg-container);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px var(--shadow);
+            padding: 30px;
+            transition: all 0.3s;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: var(--text-primary);
+            font-size: 2.5em;
+            margin: 0;
+        }
+
+        .theme-toggle {
+            background: var(--item-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 50px;
+            padding: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.05);
+        }
+
+        .theme-toggle span {
+            font-size: 24px;
+        }
+
+        .search-bar {
+            margin-bottom: 20px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 16px;
+            background: var(--bg-container);
+            color: var(--text-primary);
+            transition: border-color 0.3s;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .controls {
+            display: grid;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        input[type="text"], input[type="number"] {
+            flex: 1;
+            min-width: 150px;
+            padding: 12px 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 16px;
+            background: var(--bg-container);
+            color: var(--text-primary);
+            transition: border-color 0.3s;
+        }
+
+        input[type="number"] {
+            flex: 0 0 100px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: #7A8A6A;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(113, 121, 111, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: #7A8A6A;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+            padding: 8px 16px;
+            font-size: 14px;
+        }
+
+        .btn-danger:hover:not(:disabled) {
+            background: #dd6b20;
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+            padding: 8px 16px;
+            font-size: 14px;
+        }
+
+        .btn-warning:hover:not(:disabled) {
+            background: #dd6b20;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        select {
+            padding: 12px 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 16px;
+            background: var(--bg-container);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .tab {
+            padding: 12px 24px;
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .tab:hover {
+            color: var(--accent);
+        }
+
+        .tab.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .shopping-list {
+            list-style: none;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .list-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            margin-bottom: 10px;
+            background: var(--item-bg);
+            border-radius: 10px;
+            transition: all 0.3s;
+            gap: 10px;
+            border: 2px solid transparent;
+        }
+
+        .list-item:hover {
+            background: var(--item-hover);
+            border-color: var(--accent);
+        }
+
+        .list-item.checked {
+            opacity: 0.6;
+        }
+
+        .list-item.checked .item-text {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .list-item.editing {
+            border-color: var(--warning);
+        }
+
+        .list-item input[type="checkbox"] {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            accent-color: var(--accent);
+            flex-shrink: 0;
+        }
+
+        .item-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .item-text {
+            flex: 1;
+            font-size: 16px;
+            color: var(--text-primary);
+        }
+
+        .item-quantity {
+            background: var(--accent);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+
+        .edit-form {
+            display: flex;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .edit-form input {
+            padding: 8px 12px;
+            font-size: 14px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-muted);
+        }
+
+        .empty-state svg {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+            stroke: var(--text-muted);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid var(--border-color);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--bg-container);
+            color: var(--text-primary);
+            padding: 16px 24px;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 1000;
+            max-width: 350px;
+            border-left: 4px solid var(--success);
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast.error {
+            border-left-color: var(--danger);
+        }
+
+        .toast.warning {
+            border-left-color: var(--warning);
+        }
+
+        .history-item {
+            padding: 15px;
+            background: var(--item-bg);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .history-item:hover {
+            background: var(--item-hover);
+            border-color: var(--accent);
+        }
+
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .history-date {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .history-count {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .history-items {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+
+            .input-group {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+
+            .item-actions {
+                flex-direction: column;
+            }
+
+            .toast {
+                right: 20px;
+                left: 20px;
+                bottom: 20px;
+            }
+
+            .stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+
+        @media (hover: none) and (pointer: coarse) {
+            .list-item {
+                padding: 18px;
+            }
+
+            button {
+                padding: 14px 26px;
+                min-height: 48px;
+            }
+
+            input[type="checkbox"] {
+                width: 28px;
+                height: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Lista Zakupów</h1>
+            <button class="theme-toggle" onclick="App.toggleTheme()" aria-label="Przełącz motyw">
+                <span id="themeIcon">🌙</span>
+            </button>
+        </div>
+
+        <div class="tabs" role="tablist">
+            <button class="tab active" onclick="App.switchTab('current')" role="tab" aria-selected="true" aria-controls="currentTab">
+                Aktualna lista
+            </button>
+            <button class="tab" onclick="App.switchTab('history')" role="tab" aria-selected="false" aria-controls="historyTab">
+                Historia
+            </button>
+        </div>
+
+        <div id="currentTab" class="tab-content active" role="tabpanel">
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Szukaj produktu..." 
+                       oninput="App.filterItems()" aria-label="Wyszukaj produkt">
+            </div>
+
+            <div class="controls">
+                <div class="input-group">
+                    <input type="text" id="itemInput" placeholder="Nazwa produktu..." 
+                           maxlength="100" aria-label="Nazwa produktu">
+                    <input type="number" id="quantityInput" placeholder="Ilość" 
+                           min="1" max="999" value="1" aria-label="Ilość">
+                    <button class="btn-primary" onclick="App.addItem()" aria-label="Dodaj produkt">
+                        Dodaj
+                    </button>
+                </div>
+
+                <div class="input-group">
+                    <select id="templateSelect" aria-label="Wybierz gotową listę zakupów">
+                        <option value="">Wybierz gotową listę...</option>
+                        <option value="chicken-butter">Chicken Butter</option>
+                        <option value="produkty-kot">Produkty dla kota</option>
+                        <option value="carbonara">Carbonara</option>
+                        <option value="leczo">Leczo</option>
+                        <option value="chemia">Chemia</option>
+                    </select>
+                    <button class="btn-primary" onclick="App.loadTemplate()" aria-label="Załaduj gotową listę zakupów">
+                        Załaduj
+                    </button>
+                </div>
+
+                <div class="input-group">
+                    <input type="text" id="saveListName" placeholder="Nazwa listy..." 
+                           maxlength="50" aria-label="Nazwa listy do zapisania">
+                    <button class="btn-secondary" onclick="App.saveCurrentList()" aria-label="Zapisz listę">
+                        Zapisz listę
+                    </button>
+                </div>
+
+                <div class="input-group">
+                    <select id="savedListsSelect" aria-label="Wybierz zapisaną listę">
+                        <option value="">Twoje zapisane listy...</option>
+                    </select>
+                    <button class="btn-primary" onclick="App.loadSavedList()" aria-label="Wczytaj listę">
+                        Wczytaj
+                    </button>
+                    <button class="btn-danger" onclick="App.deleteSavedList()" aria-label="Usuń listę">
+                        Usuń
+                    </button>
+                </div>
+               
+            </div>
+
+            <ul id="shoppingList" class="shopping-list" role="list"></ul>
+             <div class="input-group" style="justify-content: flex-end;"> 
+                    <button class="btn-danger" onclick="App.clearAllItems()" aria-label="Wyczyść całą listę"> 🗑️ Wyczyść całą listę </button> 
+            </div>
+
+            <div class="empty-state" id="emptyState">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                          d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                </svg>
+                <p>Twoja lista zakupów jest pusta</p>
+                <p style="font-size: 14px; margin-top: 10px;">Dodaj produkty lub wybierz gotową listę</p>
+            </div>
+
+            <div class="stats" id="stats" style="display: none;">
+                <div class="stat-item">
+                    <div class="stat-value" id="totalItems">0</div>
+                    <div class="stat-label">Produktów</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="checkedItems">0</div>
+                    <div class="stat-label">Kupione</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="remainingItems">0</div>
+                    <div class="stat-label">Pozostało</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="historyTab" class="tab-content" role="tabpanel">
+            <div id="historyList"></div>
+            <div class="empty-state" id="emptyHistory">
+                <p>Brak historii zakupów</p>
+                <p style="font-size: 14px; margin-top: 10px;">Historia będzie zapisywana automatycznie</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast" role="alert" aria-live="polite"></div>
+
+    <script>
+        // Główny obiekt aplikacji - modułowa struktura
+        const App = {
+            // Stan aplikacji
+            state: {
+                items: [],
+                filteredItems: [],
+                savedLists: {},
+                history: [],
+                editingId: null,
+                currentTab: 'current',
+                theme: 'light'
+            },
+
+            // Szablony list zakupów
+            templates: {
+                'chicken-butter': [
+                    { text: 'Pierś z kurczaka', quantity: 500 },
+                    { text: 'Masło', quantity: 100 },
+                    { text: 'Śmietana', quantity: 200 },
+                    { text: 'Pomidory w puszce', quantity: 400 },
+                    { text: 'Cebula', quantity: 2 },
+                    { text: 'Czosnek', quantity: 4 },
+                    { text: 'Imbir świeży', quantity: 1 },
+                    { text: 'Garam masala', quantity: 1 },
+                    { text: 'Kurkuma', quantity: 1 },
+                    { text: 'Papryka słodka', quantity: 1 },
+                    { text: 'Kolendra świeża', quantity: 1 },
+                    { text: 'Ryż basmati', quantity: 300 }
+                ],
+                'produkty-kot': [
+                    { text: 'Karma mokra dla kota', quantity: 12 },
+                    { text: 'Karma sucha', quantity: 1 },
+                    { text: 'Żwirek', quantity: 1 },
+                    { text: 'Suszone serca kurze', quantity: 2 },
+                    { text: 'Pasta słodowa', quantity: 1 },
+                ],
+                 'carbonara': [
+                    { text: 'Śmietana 30', quantity: 150 },
+                    { text: 'Jajka', quantity: 5 },
+                    { text: 'Boczek', quantity: 150 },
+                    { text: 'Ser twardy', quantity: 200 },
+                ],
+                'leczo': [
+                    { text: 'Cukinia', quantity: 2 },
+                    { text: 'Papryka', quantity: 2 },
+                    { text: 'Przecier pomidorowy', quantity: 1 },
+                    { text: 'Kiełbasa francuska', quantity: 4 },
+                ],
+                 'chemia': [
+                    { text: 'Płyn do płukania', quantity: 1 },
+                    { text: 'Płyn do naczyń', quantity: 1 },
+                    { text: 'Płyn octowy', quantity: 1 },
+                    { text: 'Kret', quantity: 1 },
+                    { text: 'Papier toaletowy', quantity: 8 },
+                    { text: 'Ręczniki papierowe', quantity: 4 },
+                    { text: 'Worki na śmieci', quantity: 1 },
+                ]
+            },
+
+            // Inicjalizacja aplikacji
+            init() {
+                this.loadFromStorage();
+                this.updateSavedListsDropdown();
+                this.applyTheme();
+                this.render();
+                this.setupEventListeners();
+                this.showToast('Witaj! Aplikacja gotowa do użycia', 'success');
+            },
+
+            // Konfiguracja event listenerów
+            setupEventListeners() {
+                const itemInput = document.getElementById('itemInput');
+                const quantityInput = document.getElementById('quantityInput');
+                const saveListName = document.getElementById('saveListName');
+
+                // Enter do dodawania produktu
+                itemInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') this.addItem();
+                });
+
+                quantityInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') this.addItem();
+                });
+
+                // Enter do zapisywania listy
+                saveListName.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') this.saveCurrentList();
+                });
+
+                // Wykrywanie preferencji systemowych
+                const darkModeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+                if (!localStorage.getItem('theme') && darkModeQuery.matches) {
+                    this.state.theme = 'dark';
+                    this.applyTheme();
+                }
+            },
+
+            // Walidacja nazwy produktu
+            validateItemName(text) {
+                if (!text || text.trim() === '') {
+                    this.showToast('Nazwa produktu nie może być pusta', 'error');
+                    return false;
+                }
+                if (text.length > 100) {
+                    this.showToast('Nazwa produktu jest za długa (max 100 znaków)', 'error');
+                    return false;
+                }
+                return true;
+            },
+
+            // Walidacja ilości
+            validateQuantity(quantity) {
+                const num = parseInt(quantity);
+                if (isNaN(num) || num < 1) {
+                    this.showToast('Ilość musi być liczbą większą od 0', 'error');
+                    return false;
+                }
+                if (num > 999) {
+                    this.showToast('Ilość jest za duża (max 999)', 'error');
+                    return false;
+                }
+                return true;
+            },
+
+            // Sprawdzanie duplikatów
+            isDuplicate(text) {
+                return this.state.items.some(item => 
+                    item.text.toLowerCase() === text.toLowerCase()
+                );
+            },
+
+            // Dodawanie produktu
+            addItem() {
+                const input = document.getElementById('itemInput');
+                const quantityInput = document.getElementById('quantityInput');
+                const text = input.value.trim();
+                const quantity = parseInt(quantityInput.value) || 1;
+
+                if (!this.validateItemName(text)) return;
+                if (!this.validateQuantity(quantity)) return;
+
+                if (this.isDuplicate(text)) {
+                    this.showToast('Produkt już istnieje na liście', 'warning');
+                    return;
+                }
+
+                this.state.items.push({ 
+                    text, 
+                    quantity,
+                    checked: false, 
+                    id: Date.now() 
+                });
+
+                input.value = '';
+                quantityInput.value = '1';
+                input.focus();
+
+                this.state.filteredItems = this.state.items;
+                this.saveToStorage();
+                this.render();
+                this.showToast(`Dodano: ${text} (${quantity})`, 'success');
+            },
+
+            // Przełączanie checkbox
+            toggleItem(id) {
+                const item = this.state.items.find(i => i.id === id);
+                if (item) {
+                    item.checked = !item.checked;
+                    this.saveToStorage();
+                    this.render();
+                    
+                    const status = item.checked ? 'Zaznaczono' : 'Odznaczono';
+                    this.showToast(`${status}: ${item.text}`, 'success');
+                }
+            },
+
+            // Usuwanie produktu
+            deleteItem(id) {
+                const item = this.state.items.find(i => i.id === id);
+                if (item && confirm(`Usunąć "${item.text}"?`)) {
+                    this.state.items = this.state.items.filter(i => i.id !== id);
+                    this.state.filteredItems = this.state.items;
+                    this.saveToStorage();
+                    this.render();
+                    this.showToast(`Usunięto: ${item.text}`, 'success');
+                }
+               
+            },
+
+            // Rozpoczęcie edycji
+            startEdit(id) {
+                this.state.editingId = id;
+                this.render();
+            },
+
+            // Anulowanie edycji
+            cancelEdit() {
+                this.state.editingId = null;
+                this.render();
+            },
+
+            // Zapisanie edycji
+            saveEdit(id) {
+                const item = this.state.items.find(i => i.id === id);
+                this.state.filteredItems = this.state.items;
+                if (!item) return;
+
+                const nameInput = document.getElementById(`edit-name-${id}`);
+                const qtyInput = document.getElementById(`edit-qty-${id}`);
+                
+                const newText = nameInput.value.trim();
+                const newQuantity = parseInt(qtyInput.value);
+
+                if (!this.validateItemName(newText)) return;
+                if (!this.validateQuantity(newQuantity)) return;
+
+                // Sprawdź duplikaty (poza edytowanym elementem)
+                const duplicate = this.state.items.find(i => 
+                    i.id !== id && i.text.toLowerCase() === newText.toLowerCase()
+                );
+                
+                if (duplicate) {
+                    this.showToast('Produkt o tej nazwie już istnieje', 'warning');
+                    return;
+                }
+
+                item.text = newText;
+                item.quantity = newQuantity;
+                this.state.editingId = null;
+
+                this.saveToStorage();
+                this.render();
+                this.showToast('Zaktualizowano produkt', 'success');
+            },
+
+            // Ładowanie szablonu
+            loadTemplate() {
+                const select = document.getElementById('templateSelect');
+                const templateKey = select.value;
+                
+                if (templateKey && this.templates[templateKey]) {
+                    const templateItems = this.templates[templateKey].map(item => ({
+                        text: item.text,
+                        quantity: item.quantity,
+                        checked: false,
+                        id: Date.now() + Math.random()
+                    }));
+                    
+                    this.state.items = [...this.state.items, ...templateItems];
+                    select.value = '';
+                    
+                    this.saveToStorage();
+                    this.render();
+                    this.showToast('Załadowano szablon', 'success');
+                }
+            },
+
+            // Zapisywanie listy
+            saveCurrentList() {
+                const input = document.getElementById('saveListName');
+                const name = input.value.trim();
+                
+                if (!name) {
+                    this.showToast('Podaj nazwę listy', 'warning');
+                    return;
+                }
+
+                if (name.length > 50) {
+                    this.showToast('Nazwa listy jest za długa (max 50 znaków)', 'error');
+                    return;
+                }
+
+                if (this.state.items.length === 0) {
+                    this.showToast('Lista jest pusta', 'warning');
+                    return;
+                }
+
+                if (this.state.savedLists[name]) {
+                    if (!confirm(`Lista "${name}" już istnieje. Nadpisać?`)) {
+                        return;
+                    }
+                }
+
+                // Zapisz do historii przed zapisaniem
+                this.addToHistory();
+
+                this.state.savedLists[name] = JSON.parse(JSON.stringify(this.state.items));
+                input.value = '';
+                
+                this.saveToStorage();
+                if (this.state.currentTab === 'history') {
+                this.renderHistory();
+            }
+                this.updateSavedListsDropdown();
+                this.showToast(`Zapisano listę: ${name}`, 'success');
+            },
+
+            // Wczytywanie zapisanej listy
+            loadSavedList() {
+                const select = document.getElementById('savedListsSelect');
+                const listName = select.value;
+                
+                if (listName && this.state.savedLists[listName]) {
+                    if (this.state.items.length > 0) {
+                        if (!confirm('Obecna lista zostanie zastąpiona. Kontynuować?')) {
+                            return;
+                        }
+                    }
+
+                    this.state.items = JSON.parse(JSON.stringify(
+                        this.state.savedLists[listName]
+                    )).map(item => ({
+                        ...item,
+                        id: Date.now() + Math.random()
+                    }));
+                    
+                    this.saveToStorage();
+                    this.render();
+                    this.showToast(`Wczytano listę: ${listName}`, 'success');
+                }
+            },
+
+            // Usuwanie zapisanej listy
+            deleteSavedList() {
+                const select = document.getElementById('savedListsSelect');
+                const listName = select.value;
+                
+                if (listName && this.state.savedLists[listName]) {
+                    if (confirm(`Usunąć listę "${listName}"?`)) {
+                        delete this.state.savedLists[listName];
+                        this.saveToStorage();
+                        this.updateSavedListsDropdown();
+                        this.showToast(`Usunięto listę: ${listName}`, 'success');
+                    }
+                }
+            },
+
+            // Czyszczenie całej listy zakupów
+            clearAllItems() {
+                if (this.state.items.length === 0) {
+                 this.showToast('Lista jest już pusta', 'warning');
+            return;
+    }
+
+        const itemCount = this.state.items.length;
+        if (confirm(`Czy na pewno chcesz usunąć wszystkie produkty (${itemCount})?\n\nLista zostanie zapisana w historii.`)) {
+        // Zapisz do historii przed czyszczeniem
+        this.addToHistory();
+
+        // Wyczyść listę
+        this.state.items = [];
+        this.state.filteredItems = [];
+
+        // Wyczyść pole wyszukiwania
+        const searchInput = document.getElementById('searchInput');
+        if (searchInput) searchInput.value = '';
+
+        this.saveToStorage();
+        this.render();
+        this.showToast('Lista została wyczyszczona', 'success');
+    }
+},
+
+            // Aktualizacja dropdown z zapisanymi listami
+            updateSavedListsDropdown() {
+                const select = document.getElementById('savedListsSelect');
+                select.innerHTML = '<option value="">Twoje zapisane listy...</option>';
+                
+                Object.keys(this.state.savedLists).sort().forEach(name => {
+                    const option = document.createElement('option');
+                    option.value = name;
+                    option.textContent = `${name} (${this.state.savedLists[name].length})`;
+                    select.appendChild(option);
+                });
+            },
+
+            // Filtrowanie produktów
+            filterItems() {
+                const searchInput = document.getElementById('searchInput');
+                const query = searchInput.value.toLowerCase().trim();
+                
+                if (!query) {
+                    this.state.filteredItems = this.state.items;
+                } else {
+                    this.state.filteredItems = this.state.items.filter(item =>
+                        item.text.toLowerCase().includes(query)
+                    );
+                }
+                
+                this.render();
+            },
+
+            // Dodawanie do historii
+            addToHistory() {
+                if (this.state.items.length === 0) return;
+
+                const historyEntry = {
+                    id: Date.now(),
+                    date: new Date().toLocaleString('pl-PL'),
+                    items: JSON.parse(JSON.stringify(this.state.items)),
+                    totalItems: this.state.items.length,
+                    checkedItems: this.state.items.filter(i => i.checked).length
+                };
+
+                this.state.history.unshift(historyEntry);
+                
+                // Ogranicz historię do 50 wpisów
+                if (this.state.history.length > 50) {
+                    this.state.history = this.state.history.slice(0, 50);
+                }
+
+                this.saveToStorage();
+            },
+
+            // Wczytanie z historii
+            loadFromHistory(historyId) {
+                const entry = this.state.history.find(h => h.id === historyId);
+                if (!entry) return;
+
+                if (this.state.items.length > 0) {
+                    if (!confirm('Obecna lista zostanie zastąpiona. Kontynuować?')) {
+                        return;
+                    }
+                }
+
+                this.state.items = JSON.parse(JSON.stringify(entry.items)).map(item => ({
+                    ...item,
+                    id: Date.now() + Math.random()
+                }));
+
+                this.switchTab('current');
+                this.saveToStorage();
+                this.render();
+                this.showToast('Wczytano z historii', 'success');
+            },
+
+            // Usuwanie z historii
+            deleteFromHistory(historyId) {
+                if (confirm('Usunąć ten wpis z historii?')) {
+                    this.state.history = this.state.history.filter(h => h.id !== historyId);
+                    this.saveToStorage();
+                    this.renderHistory();
+                    this.showToast('Usunięto z historii', 'success');
+                }
+            },
+
+            // Przełączanie zakładek
+            switchTab(tab) {
+                this.state.currentTab = tab;
+                
+                // Aktualizuj zakładki
+                document.querySelectorAll('.tab').forEach(t => {
+                    t.classList.remove('active');
+                    t.setAttribute('aria-selected', 'false');
+                });
+                
+                document.querySelectorAll('.tab-content').forEach(c => {
+                    c.classList.remove('active');
+                });
+
+                const activeTab = tab === 'current' ? 0 : 1;
+                document.querySelectorAll('.tab')[activeTab].classList.add('active');
+                document.querySelectorAll('.tab')[activeTab].setAttribute('aria-selected', 'true');
+                
+                const contentId = tab === 'current' ? 'currentTab' : 'historyTab';
+                document.getElementById(contentId).classList.add('active');
+
+                if (tab === 'history') {
+                    this.renderHistory();
+                }
+            },
+
+            // Przełączanie motywu
+            toggleTheme() {
+                this.state.theme = this.state.theme === 'light' ? 'dark' : 'light';
+                this.applyTheme();
+                this.saveToStorage();
+                
+                const themeName = this.state.theme === 'light' ? 'jasny' : 'ciemny';
+                this.showToast(`Motyw ${themeName}`, 'success');
+            },
+
+            // Stosowanie motywu
+            applyTheme() {
+                const html = document.documentElement;
+                const icon = document.getElementById('themeIcon');
+                
+                if (this.state.theme === 'dark') {
+                    html.setAttribute('data-theme', 'dark');
+                    icon.textContent = '☀️';
+                } else {
+                    html.removeAttribute('data-theme');
+                    icon.textContent = '🌙';
+                }
+            },
+
+            // Renderowanie listy
+            render() {
+                const list = document.getElementById('shoppingList');
+                const emptyState = document.getElementById('emptyState');
+                const stats = document.getElementById('stats');
+                
+                // Użyj przefiltrowanej listy jeśli istnieje
+                const itemsToShow = this.state.filteredItems.length > 0 || 
+                                    document.getElementById('searchInput').value 
+                    ? this.state.filteredItems 
+                    : this.state.items;
+                
+                if (itemsToShow.length === 0) {
+                    list.innerHTML = '';
+                    emptyState.style.display = 'block';
+                    stats.style.display = 'none';
+                    return;
+                }
+
+                emptyState.style.display = 'none';
+                stats.style.display = 'flex';
+
+                list.innerHTML = itemsToShow.map(item => {
+                    if (this.state.editingId === item.id) {
+                        return `
+                            <li class="list-item editing" role="listitem">
+                                <div class="edit-form">
+                                    <input type="text" id="edit-name-${item.id}" 
+                                           value="${item.text}" 
+                                           aria-label="Edytuj nazwę produktu">
+                                    <input type="number" id="edit-qty-${item.id}" 
+                                           value="${item.quantity}" 
+                                           min="1" max="999"
+                                           aria-label="Edytuj ilość">
+                                    <button class="btn-secondary" 
+                                            onclick="App.saveEdit(${item.id})"
+                                            aria-label="Zapisz zmiany">
+                                        ✓
+                                    </button>
+                                    <button class="btn-danger" 
+                                            onclick="App.cancelEdit()"
+                                            aria-label="Anuluj">
+                                        ✗
+                                    </button>
+                                </div>
+                            </li>
+                        `;
+                    }
+
+                    return `
+                      <li class="list-item ${item.checked ? 'checked' : ''}" role="listitem">
+                        <input type="checkbox" ${item.checked ? 'checked' : ''} 
+                                onchange="App.toggleItem(${item.id})"
+                                aria-label="Zaznacz ${item.text}">
+        <div class="item-content" 
+             onclick="App.toggleItem(${item.id})" 
+             style="cursor: pointer;" 
+             role="button"
+             tabindex="0"
+             onkeypress="if(event.key==='Enter' || event.key===' ') App.toggleItem(${item.id})"
+             aria-label="Kliknij aby ${item.checked ? 'odznaczyć' : 'zaznaczyć'} ${item.text}">
+            <span class="item-text">${item.text}</span>
+            <span class="item-quantity" aria-label="Ilość">${item.quantity}</span>
+        </div>
+        <div class="item-actions">
+            <button class="btn-warning" 
+                    onclick="App.startEdit(${item.id})"
+                    aria-label="Edytuj ${item.text}">
+                ✏️
+            </button>
+            <button class="btn-danger" 
+                    onclick="App.deleteItem(${item.id})"
+                    aria-label="Usuń ${item.text}">
+                🗑️
+            </button>
+        </div>
+    </li>
+    `;
+                }).join('');
+
+                this.updateStats();
+            },
+
+            // Renderowanie historii
+            renderHistory() {
+                const historyList = document.getElementById('historyList');
+                const emptyHistory = document.getElementById('emptyHistory');
+
+                if (this.state.history.length === 0) {
+                    historyList.innerHTML = '';
+                    emptyHistory.style.display = 'block';
+                    return;
+                }
+
+                emptyHistory.style.display = 'none';
+                historyList.innerHTML = this.state.history.map(entry => `
+                    <div class="history-item" role="button" tabindex="0"
+                         onclick="App.loadFromHistory(${entry.id})"
+                         onkeypress="if(event.key==='Enter') App.loadFromHistory(${entry.id})"
+                         aria-label="Wczytaj listę z ${entry.date}">
+                        <div class="history-header">
+                            <span class="history-date">📅 ${entry.date}</span>
+                            <button class="btn-danger" 
+                                    onclick="event.stopPropagation(); App.deleteFromHistory(${entry.id})"
+                                    aria-label="Usuń z historii">
+                                🗑️
+                            </button>
+                        </div>
+                        <div class="history-count">
+                            ${entry.totalItems} produktów • ${entry.checkedItems} kupionych
+                        </div>
+                        <div class="history-items">
+                            ${entry.items.slice(0, 3).map(i => i.text).join(', ')}
+                            ${entry.items.length > 3 ? '...' : ''}
+                        </div>
+                    </div>
+                `).join('');
+            },
+
+            // Aktualizacja statystyk
+            updateStats() {
+                const total = this.state.items.length;
+                const checked = this.state.items.filter(i => i.checked).length;
+                const remaining = total - checked;
+
+                document.getElementById('totalItems').textContent = total;
+                document.getElementById('checkedItems').textContent = checked;
+                document.getElementById('remainingItems').textContent = remaining;
+            },
+
+            // Wyświetlanie powiadomień
+            showToast(message, type = 'success') {
+                const toast = document.getElementById('toast');
+                const icons = {
+                    success: '✓',
+                    error: '✗',
+                    warning: '⚠️'
+                };
+
+                toast.className = `toast ${type}`;
+                toast.innerHTML = `
+                    <span style="font-size: 20px;">${icons[type] || '💡'}</span>
+                    <span>${message}</span>
+                `;
+                
+                toast.classList.add('show');
+
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
+            },
+
+            // Zapisywanie do localStorage
+            saveToStorage() {
+                const data = {
+                    items: this.state.items,
+                    savedLists: this.state.savedLists,
+                    history: this.state.history,
+                    theme: this.state.theme
+                };
+                localStorage.setItem('shoppingListData', JSON.stringify(data));
+            },
+
+            // Wczytywanie z localStorage
+            loadFromStorage() {
+                try {
+                    const data = localStorage.getItem('shoppingListData');
+                    if (data) {
+                        const parsed = JSON.parse(data);
+                        this.state.items = parsed.items || [];
+                        this.state.savedLists = parsed.savedLists || {};
+                        this.state.history = parsed.history || [];
+                        this.state.theme = parsed.theme || 'light';
+                        this.state.filteredItems = this.state.items;
+                    }
+                } catch (error) {
+                    console.error('Błąd wczytywania danych:', error);
+                    this.showToast('Błąd wczytywania danych', 'error');
+                }
+            }
+        };
+
+        // Inicjalizacja aplikacji po załadowaniu DOM
+        document.addEventListener('DOMContentLoaded', () => {
+            App.init();
+        });
+
+        // Zapisz do historii przed zamknięciem/odświeżeniem
+        window.addEventListener('beforeunload', () => {
+            App.saveToStorage();
+            }
+        );
+        </script>
+        </body>
+        </html>
